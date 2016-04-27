@@ -137,7 +137,7 @@ a-f	:	Occupied lattice site bonded to Grafted interstitial (1 of 6 orientations)
 
 An example library entry is shown below for an undercoordinated neighbour of the monovacancy. In this model, wildcard symbols are used beyond the 4th nearest-neighbour positions, which defines the range of interaction of this atomic site with other defect sites.  
 
->*   *   *   *   *   *   *   *   *   *   *
+'*   *   *   *   *   *   *   *   *   *   *
 *   *   *   *   *   *   *   *   *   *   *
   *   *   *   *   *   *   *   *   *   *  
   *   *   *   *   *   *   *   *   *   *  
@@ -164,7 +164,7 @@ An example library entry is shown below for an undercoordinated neighbour of the
   0.00
   -3.30  -2.10  -1.90
   -0.40  -0.10   0.80
-   0.00   0.00   0.00
+   0.00   0.00   0.00'
 
 
 The series of numbers that follow the schematic give the activation energies (in eV) for the different transitions that the target site (the undercoordinated atom) can be involved in. The first line is the barrier for the target atom to move into the vacant lattice site directly above it (leaving a vacant site behind). If one of the neighbouring atoms to the target site is also undercoordinated (see figure 2) the barrier is for the concerted transition of the pair of atoms to avoid leaving a floating atom. 
