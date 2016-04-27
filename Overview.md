@@ -14,7 +14,7 @@ The rates for each possible type of transition must be known in advance and inpu
 
 The definition of a transition in the context of crystal structure is a change in the configuration of atoms between two minima on the potential energy surface of the system via a transition state, or saddle-point. For point defects (vacancies and interstitials) a transition is defined as the movement of a single atom (or sometimes a pair of atoms) between well defined positions: in the case of vacancies these are the conventional lattice positions, in the case of interstitial atoms these are particular positions between the graphite planes that are not formally lattice points, but are well defined. The key features of a KMC model for the graphite system are: a framework to represent these point defects in the graphite crystal structure, a process to create rate lists based on a given configuration, and also a method change the configuration of defects based on the chosen transition. The basic logic of the operation of the model and code is illustrated in the following flow chart: 
 
-<img src="https://i.imgsafe.org/0b61869.jpg" align="center" width="400">
+<img src="https://i.imgsafe.org/0b61869.jpg" align="center" width="450">
 
 ## Point defect processes in graphite
 
@@ -24,10 +24,10 @@ The following is a short summary of the point defect transitions that can be mod
 
 A vacancy in graphite has a single well defined structure (there is a reconstruction that can reorientate via a small barrier of ~0.1 eV, but this will not contribute to diffusion processes). It can diffuse by one lattice position in a single transition that consists of one of three undercoordinated atom surrounding the vacancy moving into it (see Fig. 1). When vacancies coalesce in the same plane, the transition from the 3rd nearest neighbour position to the nearest neighbour position occurs in a single jump, which involves two atoms (see Fig. 2). 2nd nearest neighbour configurations are un-physical and if the code encounters this it will exit with an error.  
 
-![](https://i.imgsafe.org/8bbede9.jpg | width=400)
+<img src="https://i.imgsafe.org/8bbede9.jpg" align="center" width="400">
 Vacancy migration
 
-![](https://i.imgsafe.org/67bb76d.jpg | width=400)
+<img src="https://i.imgsafe.org/67bb76d.jpg" align="center" width="400">
 3rd nearest neighbour concerted transition
 
 The three undercoordinated atoms that surround the vacancy can bond to undercoordinated atoms in adjacent layers (via an activation energy) in certain configurations which are shown in Fig. 3. Additionally, when two lattice atoms form a bond between the layers, one of the atoms forming the bond can move between the planes, effectively moving a vacancy between planes, as shown in Fig. 3. 
