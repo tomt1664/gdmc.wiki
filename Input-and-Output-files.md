@@ -1,10 +1,10 @@
-## 1: gkin.dat
+##gkin.dat
 
 The parameters and set-up options for the simulation are supplied in the gkin.dat input file. The file is structured as a list of keywords, which may be followed by one or more switches or numerical values. The keywords can be listed in any order – if a particular keyword is not supplied, then default settings and values are applied (which are listed below). 
 
-> num_x n
+num_x n
 The dimension of the system array in the x direction. This must be an even integer for a periodic cell. 
-Default: n = 60
+> Default: n = 60
 
 > num_y n
 The dimension of the system array in the y direction. This must be an integer divisible by 6 for a periodic cell. 
