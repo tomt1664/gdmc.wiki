@@ -2,101 +2,126 @@
 
 The parameters and set-up options for the simulation are supplied in the gkin.dat input file. The file is structured as a list of keywords, which may be followed by one or more switches or numerical values. The keywords can be listed in any order – if a particular keyword is not supplied, then default settings and values are applied (which are listed below). 
 
-num_x n
+> num_x n
+
 The dimension of the system array in the x direction. This must be an even integer for a periodic cell. 
-> Default: n = 60
+Default: n = 60
 
 > num_y n
+
 The dimension of the system array in the y direction. This must be an integer divisible by 6 for a periodic cell. 
 Default: n = 60
 
 > num_layers n
+
 The number of graphene layers – the dimension of the system array in the z-direction. This must be an even integer for a periodic cell. 
 Default: n = 4
 
 > periodic_x switch
+
 Periodic boundary conditions in the x direction. If switch = on, then defects that diffuse across the cell boundary re-appear on the opposite side. If switch = off, then defects disappear when they reach the cell boundary. 
 Default: switch = on
 
 > periodic_y switch
+
 Periodic boundary conditions in the y direction. If switch = on, then defects that diffuse across the cell boundary re-apear on the opposite side. If switch = off, then defects disappear when they reach the cell boundary. 
 Default: switch = on
 
 > periodic_z switch
+
 Periodic boundary conditions in the z direction. If switch = on, then defects that diffuse across the cell boundary re-apear on the opposite side. If switch = off, then defects disappear when they reach the cell boundary. 
 Default: switch = on
 
 > num_steps n
+
 The maximum number of KMC simulation steps. 
 Default: n = 1000
 
 > stop_time r
+
 The maximum simulation time, in seconds. When r (a real number) is reached, the simulation stops. If this keyword is not present, there is no maximum time and the simulation will stop when the maximum number of steps is reached. 
 Default: r = ∞
 
 > temp r
+
 The system temperature, which enters into the Arrhenius expression for the rates. 
 Default: r = 273.0 K
 
 > pre_factor r
-The pre-factor of the Arrhenius expression for the rates. 
-Default: 1.0 x 1013
+
+The pre-factor of the Arrhenius expression for the rates (Hz). 
+Default: 1.0 x 10<sup>13</sup>
 
 > trajectory n
+
 Write the xyz coordinates of the system configuration to the trajectory movie file (system.xyz) every n KMC steps. 
 Default: 1
 
 > traj_interval r
+
 Write the xyz coordinates of the system configuration to the trajectory movie file (system.xyz) at intervals or r in simulation time (seconds). This keyword superceeds the trajectory keyword if both are present. If the time between KMC steps is longer than the interval, the same system configuration is written multiple times. 
 Default: 1.0
 
 > xyz_full switch
+
 If switch = on, the atomic coordinates of the entire system array are written to the trajectory file (system.xyz). If switch = off, only interstitial positions (with atom symbol 'I') and vacancy positions (with atom symbol 'V') are written to file. 
 Default: on
 
 > print_vacs switch
+
 If switch = on, vacancy positions are written to file (vacs.xyz) at each interval. 
 Default: off
 
 > print_link switch
+
 If switch = on, the positions of interlayer sp2 bonds are written to file (links.xyz) at each interval. 
 Default: off
 
 > system n
+
 Overwrite the system file (system.out) file every n KMC steps. This file can be used as a restart configuration. 
 Default: 100
 
 > seed n
+
 Seed for the psudo-random number generator. n must be a negative integer. 
 Default: -6
 
 > add_vacs r n
+
 This keyword activates on-the-fly vacancy creation. n vacancies are added to the system configuration in random positions every r seconds. 
 Default: off
 
 > add_ints r n
+
 This keyword activates on-the-fly interstitial creation. n interstitials are added to the system configuration in random positions every r seconds. 
 Default: off
 
 > en_min switch
+
 When switch = on, the system energy change for each transition is read in from the potential energy surface files as well as the activation energies. This enables the energy release to be tracked. When switch = off, this information should not be included in the potential energy surface files. 
 Default: switch = off
 
 > sites switch
+
 When switch = on, the full site list is printed out at each KMC timestep to the file sites.dat. This file can get very large and is only recommended for troubleshooting. 
 Default: switch = off
 
 > energies switch
+
 When switch = on, the full activation energy list is printed out at each KMC timestep to the file energies.dat. This file can get very large and is only recommended for troubleshooting. 
 Default: switch = off
 
-5.2 system.in
+## system.in
+
 This file contains the input system configuration, and must correspond to the system array dimensions given in the gkin.dat file, or a fatal error will be produced in initialisation. The system configuration is arranged by lines of one digit integers that correspond to state (occupancy) of the system array. 
 The file is sequenced as follows: 
+
 Layers are given sequentially, with interstitial planes directly following lattice planes. The first line of each plane is ignored by the program and can be used as a comment line keeping track of the configuration. 
 Within each layer, each line corresponds to a y-direction system array index in sequence. Each integer within that line then corresponds to the occupancy of the corresponding position in the system array, again in sequence. 
 
-5.3 ens.dat
+## ens.dat
+
 The ens.dat file contains the library of activation energies for transitions involving undercoordinated atoms surrounding vacancy defects. The library consists of a list of schematic structures followed by the activation energies (and energy changes) for transitions away from the structural motif shown. The schematic is constructed from an array of characters depicting lattice points in the plane – and the character denotes the status of that particular lattice position. The 'active' site that will be involved in the transition (the undercoordinated atom) is denoted by an upper-case 'O' in the centre of the schematic. The meaning of other characters is as follows:
 
 o	:	Occupied lattice site (carbon atom) not bound to adjacent layer or interstitial 
@@ -112,7 +137,7 @@ a-f	:	Occupied lattice site bonded to Grafted interstitial (1 of 6 orientations)
 
 An example library entry is shown below for an undercoordinated neighbour of the monovacancy. In this model, wildcard symbols are used beyond the 4th nearest-neighbour positions, which defines the range of interaction of this atomic site with other defect sites.  
 
-*   *   *   *   *   *   *   *   *   *   *
+>*   *   *   *   *   *   *   *   *   *   *
 *   *   *   *   *   *   *   *   *   *   *
   *   *   *   *   *   *   *   *   *   *  
   *   *   *   *   *   *   *   *   *   *  
@@ -140,6 +165,7 @@ An example library entry is shown below for an undercoordinated neighbour of the
   -3.30  -2.10  -1.90
   -0.40  -0.10   0.80
    0.00   0.00   0.00
+
 
 The series of numbers that follow the schematic give the activation energies (in eV) for the different transitions that the target site (the undercoordinated atom) can be involved in. The first line is the barrier for the target atom to move into the vacant lattice site directly above it (leaving a vacant site behind). If one of the neighbouring atoms to the target site is also undercoordinated (see figure 2) the barrier is for the concerted transition of the pair of atoms to avoid leaving a floating atom. 
 
