@@ -124,16 +124,16 @@ Within each layer, each line corresponds to a y-direction system array index in 
 
 The ens.dat file contains the library of activation energies for transitions involving undercoordinated atoms surrounding vacancy defects. The library consists of a list of schematic structures followed by the activation energies (and energy changes) for transitions away from the structural motif shown. The schematic is constructed from an array of characters depicting lattice points in the plane – and the character denotes the status of that particular lattice position. The 'active' site that will be involved in the transition (the undercoordinated atom) is denoted by an upper-case 'O' in the centre of the schematic. The meaning of other characters is as follows:
 
-o	:	Occupied lattice site (carbon atom) not bound to adjacent layer or interstitial 
--	:	vacant lattice site
-+	:	Undercoordinated atom bonded to an atom in a neighbouring layer
-*	:	Wildcard (any site occupancy)
-s	:	Split interstitial
-1-6	:	Occupied lattice site bonded to Spiro-interstial (1 of 6 orientations)
-A-F	:	Vacant lattice site with Spiro-interstial – intimate pair (1 of 6 orientations)
-a-f	:	Occupied lattice site bonded to Grafted interstitial (1 of 6 orientations)
-#	:	Interstitial wildcard (any interstitial occupancy, but with occupied lattice site)
-@	:	Spiro-interstitial with any orientation 
+    o	:	Occupied lattice site (carbon atom) not bound to adjacent layer or interstitial 
+    -	:	vacant lattice site
+    +	:	Undercoordinated atom bonded to an atom in a neighbouring layer
+    *	:	Wildcard (any site occupancy)
+    s	:	Split interstitial
+    1-6	:	Occupied lattice site bonded to Spiro-interstial (1 of 6 orientations)
+    A-F	:	Vacant lattice site with Spiro-interstial – intimate pair (1 of 6 orientations)
+    a-f	:	Occupied lattice site bonded to Grafted interstitial (1 of 6 orientations)
+    #	:	Interstitial wildcard (any interstitial occupancy, but with occupied lattice site)
+    @	:	Spiro-interstitial with any orientation 
 
 An example library entry is shown below for an undercoordinated neighbour of the monovacancy. In this model, wildcard symbols are used beyond the 4th nearest-neighbour positions, which defines the range of interaction of this atomic site with other defect sites.  
 
@@ -191,35 +191,35 @@ A value for a barrier of 9.0 (or greater) will remove that process from the even
 
 When the simulation is run, target sites in the system are matched to the schematics in the library file (including the local defect structure). If the program cannot match a target site, it will exit and print the local configuration to the standard output (along with the interstitial planes above and below). This can be copied and pasted into the library file to help create a new entry, if required. 
 
+## iens.dat
 
-5.4 iens.dat
 The iens.dat file contains the library of activation energies for transitions involving interstitial atoms. As before, the library consists of a list of schematic structures followed by the activation energies (and energy changes) for transitions away from the structural motif shown. For the interstitials, the 'target site' in the centre of schematic, which again depicts the lattice in a single layer, is either a split, grafted or spiro interstitial. 
 
 
-*   *   *   *   *   *   *   *   *   *   *
-*   *   *   *   *   *   *   *   *   *   *
-  *   *   *   *   *   *   *   *   *   *  
-  *   *   *   *   *   *   *   *   *   *  
-*   *   *   *   *   *   *   *   *   *   *
-*   *   *   *   *   *   *   *   *   *   *
-  *   *   *   *   *   *   *   *   *   *  
-  *   *   *   *   *   *   *   *   *   *  
-*   *   *   *   *   o   *   *   *   *   *
-*   *   *   *   *   a   *   *   *   *   *
-  *   *   *   *   o   o   *   *   *   *  
-  *   *   *   *   *   *   *   *   *   *  
-*   *   *   *   *   *   *   *   *   *   *
-*   *   *   *   *   *   *   *   *   *   *
-  *   *   *   *   *   *   *   *   *   *  
-  *   *   *   *   *   *   *   *   *   *  
-*   *   *   *   *   *   *   *   *   *   *
-*   *   *   *   *   *   *   *   *   *   *
-  *   *   *   *   *   *   *   *   *   *  
-  *   *   *   *   *   *   *   *   *   *  
-   0.50   0.50   9.00
-   0.80   0.40   0.40
-   0.00   0.00   0.00
-  -0.40   0.00   0.00
+    *   *   *   *   *   *   *   *   *   *   *
+    *   *   *   *   *   *   *   *   *   *   *
+      *   *   *   *   *   *   *   *   *   *  
+      *   *   *   *   *   *   *   *   *   *  
+    *   *   *   *   *   *   *   *   *   *   *
+    *   *   *   *   *   *   *   *   *   *   *
+      *   *   *   *   *   *   *   *   *   *  
+      *   *   *   *   *   *   *   *   *   *  
+    *   *   *   *   *   o   *   *   *   *   *
+    *   *   *   *   *   a   *   *   *   *   *
+      *   *   *   *   o   o   *   *   *   *  
+      *   *   *   *   *   *   *   *   *   *  
+    *   *   *   *   *   *   *   *   *   *   *
+    *   *   *   *   *   *   *   *   *   *   *
+      *   *   *   *   *   *   *   *   *   *  
+      *   *   *   *   *   *   *   *   *   *  
+    *   *   *   *   *   *   *   *   *   *   *
+    *   *   *   *   *   *   *   *   *   *   *
+      *   *   *   *   *   *   *   *   *   *  
+      *   *   *   *   *   *   *   *   *   *  
+       0.50   0.50   9.00
+       0.80   0.40   0.40
+       0.00   0.00   0.00
+      -0.40   0.00   0.00
 
 The symbols have the same meaning as in the previous section. In this case the target site is either a split ('s'), and grafted of one of the six orientations depicted in Fig. 6 (a-f) or a spiro (A-F). The barriers for transitions away from the target site are given in two lines, each of 3 values, following the schematic of the structure. 
 
@@ -230,7 +230,8 @@ If the target site is a grafted, the first value of the first line is the barrie
 If the target site is a split, the 1st, 2nd and 3rd values are the barriers to move to the 1(2),3(4) and 5(6) grafted positions (Fig. 6) towards the closest occupied interstitial plane. The 1st, 2nd and 3rd values of the second lines are the barriers to move to the 1(2),3(4) and 5(6) grafted positions (Fig. 6) away from the closest occupied interstitial plane.
 
 
-5.5 Standard Output
+## Standard Output
+
 The standard output is written the the terminal, and can be piped into a file using the '>' specifier (there is no standard input). This output consists of a summary of the system as it is read in by program: i.e. the system dimensions, number of atoms, temperature and number of KMC steps. A summary of the contents of the library files is also displayed. 
 A summary of each KMC step is then printed in sequence. The first integer is the step number. The 2nd integer is the x coordinate (the system matrix index) of the active site chosen by the algorithm. The 3rd integer is the y index and the 4th the z index. The 5th integer is the 'direction' of the transition: 
 
@@ -256,11 +257,14 @@ The 6th integer is the position of the corresponding library entry of the select
 The 7th value is the barrier of the transition selected by the KMC algorithm (eV). The 8th value is the elapsed real simulation time (in s). The 9th and final value is the total system energy (this will remain zero if the en_min switch is off in the input file and the values are not provided in the library files). 
 This summary of each transition will be printed until the maximum number of steps is reached, the stop_time is reached, or there are no further transitions. This can happen either when there are no defects (all of them having re-combined or diffused to the boundaries) or all further transitions are inaccessible (i.e. 9 eV or above). The program will state which if either of these conditions is reached. 
 
-5.6 system.out
+## system.out
+
 The system.out file has the same format as the input, and is printed every system n steps. It is useful for restarting simulations (by renaming system.out system.in). 
 
-5.6 system.xyz
+## system.xyz
+
 The system.xyz file contains an xyz format movie of the trajectory of the system, printed either every trajectory n steps or every traj_interval t seconds. All the atoms, or just the defects are printed depending on the xyz_full switch. 
 
-5.6 tens.out
+## tens.out
+
 The tens.out file also lists information on each transition that can be useful is monitoring the evolution of the system. The first number in each line is the simulation time (s), the 2nd value is the system energy. The 3rd number is the number or vacancies that have diffused to the system boundaries (in a non-periodic simulation) and disappeared. The 4th number is the number or interstitials that have diffused to the system boundaries (in a non-periodic simulation) and disappeared. The 5th number is the number of vacancy-interstitial pairs that have re-combined. 
