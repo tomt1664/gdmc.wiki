@@ -14,7 +14,7 @@ The rates for each possible type of transition must be known in advance and inpu
 
 The definition of a transition in the context of crystal structure is a change in the configuration of atoms between two minima on the potential energy surface of the system via a transition state, or saddle-point. For point defects (vacancies and interstitials) a transition is defined as the movement of a single atom (or sometimes a pair of atoms) between well defined positions: in the case of vacancies these are the conventional lattice positions, in the case of interstitial atoms these are particular positions between the graphite planes that are not formally lattice points, but are well defined. The key features of a KMC model for the graphite system are: a framework to represent these point defects in the graphite crystal structure, a process to create rate lists based on a given configuration, and also a method change the configuration of defects based on the chosen transition. The basic logic of the operation of the model and code is illustrated in the following flow chart: 
 
-<img src="https://i.imgsafe.org/0b61869.jpg" width="300">
+<img src="https://i.imgsafe.org/0b61869.jpg" align="center" width="400">
 
 ## Point defect processes in graphite
 
